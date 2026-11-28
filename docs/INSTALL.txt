@@ -10,7 +10,7 @@ REQUIREMENTS (GTA V Legacy, story mode)
 
 INSTALL
   1. Right-click the zip > Properties > Unblock, then extract it.
-  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+  2. Copy the "plugins" folder into your GTA V folder (next to GTA5.exe). It adds:
      plugins/LSPDFR/LSInterceptor.dll
      plugins/LSPDFR/LSMajorIncident.dll
      plugins/LSPDFR/BlaineCountyOps.dll

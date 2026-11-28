@@ -43,7 +43,7 @@
 | RAGE Plugin Hook | 1.131 (third party, not shipped); or Rage Bridge V in story mode | [link](https://ragepluginhook.net/) |
 | Node.js *(optional)* | optional, only to run the catalog check at build time |  |
 
-**2. [Download LS Callout Packs](https://github.com/martzloffeyden-hub/GTA-LSPDFR-CALLOUTS/releases/latest)** (`GTA-LSPDFR-CALLOUTS-v1.0.0.zip`), right-click the zip → *Properties* → *Unblock*, then copy its `scripts` folder into your GTA V folder. It adds:
+**2. [Download LS Callout Packs](https://github.com/martzloffeyden-hub/GTA-LSPDFR-CALLOUTS/releases/latest)** (`GTA-LSPDFR-CALLOUTS-v1.0.0.zip`), right-click the zip → *Properties* → *Unblock*, then copy its `plugins` folder into your GTA V folder. It adds:
 
 ```
 plugins/LSPDFR/LSInterceptor.dll
