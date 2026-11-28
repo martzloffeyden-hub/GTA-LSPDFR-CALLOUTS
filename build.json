@@ -1,0 +1,13 @@
+{ "name": "LS Callout Packs", "version": "1.0.0",
+  "assemblies": [
+    { "name": "RagePluginHook", "target": "library", "sources": ["ref/RagePluginHook.cs"], "refs": [] },
+    { "name": "LSInterceptor", "target": "library", "sources": ["core/*.cs", "packs/Interceptor/*.cs"],
+      "refs": ["build/RagePluginHook.dll", "LSPD First Response.dll"], "extra": ["/r:Microsoft.CSharp.dll"] },
+    { "name": "LSMajorIncident", "target": "library", "sources": ["core/*.cs", "packs/MajorIncident/*.cs"],
+      "refs": ["build/RagePluginHook.dll", "LSPD First Response.dll"], "extra": ["/r:Microsoft.CSharp.dll"] },
+    { "name": "BlaineCountyOps", "target": "library", "sources": ["core/*.cs", "packs/BlaineCounty/*.cs"],
+      "refs": ["build/RagePluginHook.dll", "LSPD First Response.dll"], "extra": ["/r:Microsoft.CSharp.dll"] } ],
+  "tests": [ { "name": "CalloutTests", "sources": ["core/CoreRules.cs", "packs/Interceptor/InterceptorRules.cs", "packs/MajorIncident/IncidentRules.cs", "packs/BlaineCounty/BlaineRules.cs", "tests/CalloutTests.cs"] } ],
+  "script_types": [],
+  "package": { "plugins/LSPDFR/LSInterceptor.dll": "build/LSInterceptor.dll", "plugins/LSPDFR/LSMajorIncident.dll": "build/LSMajorIncident.dll", "plugins/LSPDFR/BlaineCountyOps.dll": "build/BlaineCountyOps.dll" },
+  "runtime_files": ["plugins/LSPDFR/LSInterceptor.ini", "plugins/LSPDFR/LSMajorIncident.ini", "plugins/LSPDFR/BlaineCountyOps.ini"] }

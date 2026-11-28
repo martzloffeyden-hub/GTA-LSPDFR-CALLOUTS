@@ -1,0 +1,68 @@
+{
+  "name": "LS Callout Packs",
+  "repo": "GTA-LSPDFR-CALLOUTS",
+  "assembly": "LSInterceptor, LSMajorIncident, BlaineCountyOps",
+  "category": "law",
+  "tagline": "Nine large LSPDFR callouts: pursuits, major incidents and Blaine County ops",
+  "summary": "Three LSPDFR callout plugins: LS Interceptor (stolen supercar, street takeover, armored-truck heist), LS Major Incident (bank hostage siege, burning tanker, freeway pileup) and Blaine County Ops (cartel convoy, prison-break manhunt, smuggler plane). Each is a long scene you manage, with suspects that behave like real ones.",
+  "highlights": [
+    "Pursuits with carjackings, killed headlights, nitrous bursts, drive-by gunmen and an escort that rams",
+    "Hostage siege driven by a tension value: negotiate with Y, hold Y to send SWAT",
+    "Freeway pileup whose cause follows the real weather and hour, with START triage and trapped victims",
+    "Burning tanker with a shell temperature model and a BLEVE explosion if the fire is not controlled",
+    "Blaine County calls only north of the city: cartel convoy, manhunt with search circles, smuggler plane",
+    "Compiled against our own reference-only stub; a catalog check proves each RAGE call is known to bind"
+  ],
+  "how_it_works": "Each pack registers its callouts when the player goes on duty and reads a per-pack INI that it creates with defaults. Callouts derive from RealCallout (crash-proof Process, 25 minute timeout, single clean-up, radio report). The packs compile against LSPD First Response.dll from the user's game and against ref/RagePluginHook.cs, a stub limited to the members listed in ref/rage_catalog.txt; tools/check_refs.js fails the build if a built DLL references a RAGE member that is not in the catalog.",
+  "controls": [
+    { "keys": "Y", "action": "Interact: negotiate, evacuate, question witnesses (hold 3-4 s to rescue or send SWAT)" },
+    { "keys": "End", "action": "End the current callout (LSPDFR key)" }
+  ],
+  "requirements": [
+    { "name": "LSPDFR", "version": "0.4.9 (third party, not shipped)", "required": true },
+    { "name": "RAGE Plugin Hook", "version": "1.131 (third party, not shipped); or Rage Bridge V in story mode", "required": true },
+    { "name": "Node.js", "version": "optional, only to run the catalog check at build time", "required": false }
+  ],
+  "config": [
+    { "section": "Callouts", "key": "SupercarVolee", "default": "true", "description": "LS Interceptor: stolen supercar" },
+    { "section": "Callouts", "key": "RodeoUrbain", "default": "true", "description": "LS Interceptor: street takeover" },
+    { "section": "Callouts", "key": "FourgonBlinde", "default": "true", "description": "LS Interceptor: armored-truck heist" },
+    { "section": "Callouts", "key": "Carambolage", "default": "true", "description": "LS Major Incident: freeway pileup" },
+    { "section": "Callouts", "key": "PriseOtages", "default": "true", "description": "LS Major Incident: hostage siege" },
+    { "section": "Callouts", "key": "CiterneEnFeu", "default": "true", "description": "LS Major Incident: burning tanker" },
+    { "section": "Carambolage", "key": "VehiculesMax", "default": "12", "description": "Maximum number of wrecks in the pileup" },
+    { "section": "Callouts", "key": "ConvoiCartel", "default": "true", "description": "Blaine County Ops: cartel convoy" },
+    { "section": "Callouts", "key": "EvasionPrison", "default": "true", "description": "Blaine County Ops: prison-break manhunt" },
+    { "section": "Callouts", "key": "LargageAerien", "default": "true", "description": "Blaine County Ops: smuggler plane drop" }
+  ],
+  "bus": { "publishes": [], "reads": [] },
+  "tests": { "count": 43, "bench": "tests/CalloutTests.cs", "what": "Pure rules of the three packs: compass, bail-out and carjacking, nitrous, lights, GPS error, takeover and heist behaviour, pileup size, triage, tanker heating, siege tension, county jurisdiction, search circles." },
+  "stats": { "cs_lines": 3654, "source_files": 23 },
+  "status": { "level": "untested", "evidence": "No gameplay log: RagePluginHook.log in the game folder predates the packs (built 2026-11-16) and has no entry for them, and RageBridge.log has none. The build passes 43 tests and the RAGE catalog check (354 references, 0 problems); Rage Bridge V's offline bind check of the installed plugins also resolved them." },
+  "compat": { "legacy": "supported", "enhanced_compile": "n/a (RPH plugins, not SHVDN)", "enhanced_runtime": "n/a" },
+  "player_safety": "Scene.Shield makes the player and the player's vehicle fire- and explosion-proof while near one of the callouts' fires or explosions, and clears only the proofs it set. Gunfire is untouched: suspects can shoot back.",
+  "limitations": [
+    "Never run in an RPH game session on record",
+    "Only RAGE members already used by installed plugins can be called (catalog-based)",
+    "Blaine County callouts only trigger north of y = 1000",
+    "The member catalog was generated with a local analysis tool that is not published"
+  ],
+  "roadmap": [
+    "Play-test each callout and tune timings",
+    "English-only callout wording polish and more callouts"
+  ],
+  "history": [
+    { "date": "2026-11-16", "event": "Packs built (43 tests, RAGE catalog check 354 references) and installed to plugins\\LSPDFR" }
+  ],
+  "human_contributions": [
+    "The project owner's rule 'nothing a mod adds can kill me' became Scene.Shield (fire and explosion proofs near the callouts' hazards)",
+    "The project owner asked for callouts that need management and judgment (negotiation, evacuation, triage) rather than simple shootouts",
+    "The project owner required that nothing unverified is called from RAGE Plugin Hook, which led to the stub plus catalog check"
+  ],
+  "source_matched": "The three pack DLLs in the project's out folder have the same SHA-256 as those installed in the game's plugins\\LSPDFR folder (205F97D6..., 6D18C322..., 39CD9BD2...)",
+  "excluded": [
+    "Compiled DLLs, obj/out folders, installer and rollback scripts, build report",
+    "tools/build_catalog.js (depends on a local reverse-engineering bundle and hard-coded paths; only its output, the catalog, is shipped)",
+    "LSPDFR, RAGE Plugin Hook and every third-party plugin (reference only, never copied)"
+  ]
+}

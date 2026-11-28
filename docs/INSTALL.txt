@@ -1,0 +1,27 @@
+LS Callout Packs 1.0.0 - install
+
+Nine large LSPDFR callouts: pursuits, major incidents and Blaine County ops
+
+REQUIREMENTS (GTA V Legacy, story mode)
+  - ScriptHookV matching your game build
+  - LSPDFR 0.4.9 (third party, not shipped)
+  - RAGE Plugin Hook 1.131 (third party, not shipped); or Rage Bridge V in story mode
+  - Node.js optional, only to run the catalog check at build time (optional)
+
+INSTALL
+  1. Right-click the zip > Properties > Unblock, then extract it.
+  2. Copy the "scripts" folder into your GTA V folder (next to GTA5.exe). It adds:
+     plugins/LSPDFR/LSInterceptor.dll
+     plugins/LSPDFR/LSMajorIncident.dll
+     plugins/LSPDFR/BlaineCountyOps.dll
+  3. Start story mode.
+
+CONTROLS
+  Y                      Interact: negotiate, evacuate, question witnesses (hold 3-4 s to rescue or send SWAT)
+  End                    End the current callout (LSPDFR key)
+
+UNINSTALL
+  Delete the files above (plus the .log / state files the mod created next to them).
+
+Never use script mods in GTA Online.
+Docs, source and bug reports: https://github.com/martzloffeyden-hub/GTA-LSPDFR-CALLOUTS
